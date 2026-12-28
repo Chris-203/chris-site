@@ -41,7 +41,7 @@ export const profile = {
   form: 'https://formsubmit.co/cortazo.christopher@gmail.com',
 };
 
-/** Most recently worked on first, in both the main list and "More projects". */
+/** Newest year first, in both the main list and "More projects". InkNexus stays on top. */
 export const projects: Project[] = [
   {
     name: 'InkNexus',
