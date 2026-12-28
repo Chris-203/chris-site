@@ -41,6 +41,7 @@ export const profile = {
   form: 'https://formsubmit.co/cortazo.christopher@gmail.com',
 };
 
+/** Newest year first, in both the main list and "More projects". InkNexus stays on top. */
 export const projects: Project[] = [
   {
     name: 'InkNexus',
@@ -51,27 +52,19 @@ export const projects: Project[] = [
     source: 'https://github.com/Chris-203/inknexus',
   },
   {
+    name: 'Screenshare',
+    year: 2026,
+    text: 'Two tools in one: share your screen with a link or code, or install the browser extension to keep streaming playback in sync with friends.',
+    stack: ['JavaScript', 'WebRTC', 'PeerJS', 'Chrome extensions', 'GitHub Actions'],
+    live: 'https://chris-203.github.io/screenshare/',
+    source: 'https://github.com/Chris-203/screenshare',
+  },
+  {
     name: 'Gala Auction Clerk',
     year: 2026,
     text: 'A web app for the clerk at a live auction. It listens to the auctioneer, turns speech like “six hundred, paddle 42” into suggested bids for the clerk to confirm, and switches to a Whisper model running in the browser if the connection drops. After the event it totals what each bidder owes and exports results as CSV.',
     stack: ['JavaScript', 'Web Speech API', 'Whisper (Transformers.js)', 'whisper.cpp', 'Bash'],
     source: 'https://github.com/Chris-203/gala-auction',
-  },
-  {
-    name: 'RateMyProfessorAI',
-    year: 2024,
-    text: 'A chat assistant that answers questions about professors using retrieval-augmented generation. I wrote the Python scraper that gathers professor reviews and loads them into a Pinecone vector database as OpenAI embeddings.',
-    stack: ['Python', 'Next.js', 'Pinecone', 'OpenAI', 'Clerk'],
-    live: 'https://rate-my-professor-nu.vercel.app',
-    source: 'https://github.com/Chris-203/rate-my-professor',
-  },
-  {
-    name: 'StudifyAI',
-    year: 2024,
-    text: 'A flashcard app that uses AI to turn notes into study cards. It has user login, paid subscriptions, and usage analytics. I built the authentication and the saved-flashcard storage.',
-    stack: ['React', 'Next.js', 'Firebase', 'OpenAI', 'Stripe', 'Clerk'],
-    live: 'https://ai-studify.vercel.app',
-    source: 'https://github.com/Chris-203/flashcard',
   },
   {
     name: 'Toxiscan',
@@ -82,19 +75,20 @@ export const projects: Project[] = [
     source: 'https://github.com/Chris-203/toxiscan',
   },
   {
-    name: 'Machine Translation Comparative Analysis',
+    name: 'StudifyAI',
     year: 2024,
-    text: 'A study with two partners comparing direct Spanish-to-Chinese translation with going through English first. I cleaned multilingual datasets, fine-tuned transformer models, and scored them with BLEU and ROUGE.',
-    stack: ['Python', 'HuggingFace', 'Pandas', 'BLEU', 'ROUGE'],
-    source: 'https://github.com/Chris-203/Machine-Translation-Comparative-Analysis',
+    text: 'A flashcard app that uses AI to turn notes into study cards. It has user login, paid subscriptions, and usage analytics. I built the authentication and the saved-flashcard storage.',
+    stack: ['React', 'Next.js', 'Firebase', 'OpenAI', 'Stripe', 'Clerk'],
+    live: 'https://ai-studify.vercel.app',
+    source: 'https://github.com/Chris-203/flashcard',
   },
   {
-    name: 'Watch Party Sync',
-    year: 2026,
-    text: 'Browser tools for watching videos in sync with someone on another device. Video streams peer-to-peer over WebRTC, clock pings estimate the offset between devices, and small drift is fixed by nudging playback speed instead of jumping. Includes a Chrome extension for streaming sites, packaged by a GitHub Action.',
-    stack: ['JavaScript', 'WebRTC', 'PeerJS', 'Chrome extensions', 'GitHub Actions'],
-    live: 'https://chris-203.github.io/screenshare/party.html',
-    source: 'https://github.com/Chris-203/screenshare',
+    name: 'RateMyProfessorAI',
+    year: 2024,
+    text: 'A chat assistant that answers questions about professors using retrieval-augmented generation. I wrote the Python scraper that gathers professor reviews and loads them into a Pinecone vector database as OpenAI embeddings.',
+    stack: ['Python', 'Next.js', 'Pinecone', 'OpenAI', 'Clerk'],
+    live: 'https://rate-my-professor-nu.vercel.app',
+    source: 'https://github.com/Chris-203/rate-my-professor',
     more: true,
   },
   {
@@ -112,6 +106,14 @@ export const projects: Project[] = [
     text: 'An Android app for Vassar students to post carpool listings and filter them by date, route, seats, or role, built with a partner over a year-long software design course.',
     stack: ['Android Studio', 'Java', 'XML', 'JUnit'],
     source: 'https://github.com/Chris-203/Carpool-VC',
+    more: true,
+  },
+  {
+    name: 'Machine Translation Comparative Analysis',
+    year: 2024,
+    text: 'A study with two partners comparing direct Spanish-to-Chinese translation with going through English first. I cleaned multilingual datasets, fine-tuned transformer models, and scored them with BLEU and ROUGE.',
+    stack: ['Python', 'HuggingFace', 'Pandas', 'BLEU', 'ROUGE'],
+    source: 'https://github.com/Chris-203/Machine-Translation-Comparative-Analysis',
     more: true,
   },
 ];
