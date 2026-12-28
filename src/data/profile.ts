@@ -58,6 +58,14 @@ export const projects: Project[] = [
     source: 'https://github.com/Chris-203/gala-auction',
   },
   {
+    name: 'Screenshare',
+    year: 2026,
+    text: 'Two tools in one: share your screen with a link or code, or install the browser extension to keep streaming playback in sync with friends.',
+    stack: ['JavaScript', 'WebRTC', 'PeerJS', 'Chrome extensions', 'GitHub Actions'],
+    live: 'https://chris-203.github.io/screenshare/',
+    source: 'https://github.com/Chris-203/screenshare',
+  },
+  {
     name: 'RateMyProfessorAI',
     year: 2024,
     text: 'A chat assistant that answers questions about professors using retrieval-augmented generation. I wrote the Python scraper that gathers professor reviews and loads them into a Pinecone vector database as OpenAI embeddings.',
@@ -87,14 +95,6 @@ export const projects: Project[] = [
     text: 'A study with two partners comparing direct Spanish-to-Chinese translation with going through English first. I cleaned multilingual datasets, fine-tuned transformer models, and scored them with BLEU and ROUGE.',
     stack: ['Python', 'HuggingFace', 'Pandas', 'BLEU', 'ROUGE'],
     source: 'https://github.com/Chris-203/Machine-Translation-Comparative-Analysis',
-  },
-  {
-    name: 'Watch Party Sync',
-    year: 2026,
-    text: 'Browser tools for watching videos in sync with someone on another device. Video streams peer-to-peer over WebRTC, clock pings estimate the offset between devices, and small drift is fixed by nudging playback speed instead of jumping. Includes a Chrome extension for streaming sites, packaged by a GitHub Action.',
-    stack: ['JavaScript', 'WebRTC', 'PeerJS', 'Chrome extensions', 'GitHub Actions'],
-    live: 'https://chris-203.github.io/screenshare/party.html',
-    source: 'https://github.com/Chris-203/screenshare',
     more: true,
   },
   {
