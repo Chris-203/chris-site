@@ -10,7 +10,7 @@ export interface Project {
   stack: string[];
   live?: string;
   source: string;
-  /** Listed under "More projects" instead of on the main list. */
+  /** Folded under "More projects". */
   more?: boolean;
 }
 
@@ -28,17 +28,11 @@ export interface Role {
 
 export const profile = {
   name: 'Christopher Cortazo Rosas',
-  tagline: 'Computer Science, Vassar College 2024 · Yonkers, NY',
-  email: 'cortazo.christopher@gmail.com',
-  /** A PDF in public/. The Resume buttons only show once the file is there. */
+  intro: 'Software developer in New York',
+  /** A PDF in public/. */
   resume: 'resume.pdf',
   github: 'https://github.com/Chris-203',
   linkedin: 'https://www.linkedin.com/in/christopher-cortazo',
-  /**
-   * Where the contact form sends messages. FormSubmit needs no account: the first message
-   * sends a one-time confirmation email to this address. For Formspree, use 'https://formspree.io/f/<your id>'.
-   */
-  form: 'https://formsubmit.co/cortazo.christopher@gmail.com',
 };
 
 /** Newest year first, in both the main list and "More projects". InkNexus stays on top. */
@@ -122,7 +116,7 @@ export const roles: Role[] = [
   {
     title: 'CRM & Data Management Associate',
     org: 'Mid-Hudson Energy Transition',
-    location: 'Remote',
+    location: 'Kingston, NY',
     start: '2025-12',
     bullets: [
       'Built and configured HubSpot custom objects, workflows, and properties based on what teams needed.',

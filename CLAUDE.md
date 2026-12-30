@@ -9,6 +9,7 @@
 ## Site
 
 - Content lives in `src/data/profile.ts`; don't hard-code text in the page.
-- Keep the existing look: Bricolage Grotesque headings, Figtree body text, the blue accent, the sticky top bar,
-  project rows, and the experience timeline.
+- Follow `DESIGN.md` for the look. Text only: no images on the page, light mode, theme toggle, contact section, gradients,
+  cards, or pills.
+- Never publish a phone number, in the page or in `public/resume.pdf`.
 - Run `npm run build` before committing; it type-checks and fails on errors.
