@@ -26,7 +26,7 @@ export interface Role {
 
 export const profile = {
   name: 'Christopher Cortazo Rosas',
-  intro: 'I manage CRM data at Mid-Hudson Energy Transition and build web apps. I studied computer science at Vassar and live in Yonkers, NY.',
+  intro: 'Software developer in New York',
   /** A PDF in public/. */
   resume: 'resume.pdf',
   github: 'https://github.com/Chris-203',
