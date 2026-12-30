@@ -10,7 +10,7 @@ export interface Project {
   stack: string[];
   live?: string;
   source: string;
-  /** Listed under "More projects" instead of on the main list. */
+  /** Shown smaller, after the main projects. */
   more?: boolean;
 }
 
@@ -28,20 +28,14 @@ export interface Role {
 
 export const profile = {
   name: 'Christopher Cortazo Rosas',
-  tagline: 'Computer Science, Vassar College 2024 · Yonkers, NY',
-  email: 'cortazo.christopher@gmail.com',
-  /** A PDF in public/. The Resume buttons only show once the file is there. */
+  intro: 'I manage CRM data at Mid-Hudson Energy Transition and build web apps. I studied computer science at Vassar and live in Yonkers, NY.',
+  /** A PDF in public/. */
   resume: 'resume.pdf',
   github: 'https://github.com/Chris-203',
   linkedin: 'https://www.linkedin.com/in/christopher-cortazo',
-  /**
-   * Where the contact form sends messages. FormSubmit needs no account: the first message
-   * sends a one-time confirmation email to this address. For Formspree, use 'https://formspree.io/f/<your id>'.
-   */
-  form: 'https://formsubmit.co/cortazo.christopher@gmail.com',
 };
 
-/** Newest year first, in both the main list and "More projects". InkNexus stays on top. */
+/** Newest year first, in both the main and the smaller list. InkNexus stays on top. */
 export const projects: Project[] = [
   {
     name: 'InkNexus',

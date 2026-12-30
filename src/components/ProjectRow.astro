@@ -8,93 +8,99 @@ interface Props {
 const { project: p } = Astro.props;
 ---
 
-<article class="proj">
+<article class:list={['row', { small: p.more }]}>
+  <p class="when">{p.year}</p>
   <div>
-    <div class="ttl"><h3>{p.name}</h3><span class="yr">{p.year}</span></div>
-    <p>{p.text}</p>
-    <ul class="chips" aria-label="Technologies">
-      {p.stack.map((s) => <li>{s}</li>)}
-    </ul>
-  </div>
-  <div class="btns no-print">
-    {
-      p.live && (
-        <a class="btn primary" href={p.live} rel="noopener">
-          View live site<span class="vh"> for {p.name}</span>
-        </a>
-      )
-    }
-    <a class="btn ghost" href={p.source} rel="noopener">View code<span class="vh"> for {p.name}</span></a>
+    <h3><a href={p.live ?? p.source}>{p.name}</a></h3>
+    <p class="text">{p.text}</p>
+    <p class="stack">{p.stack.join(', ')}</p>
+    <p class="links no-print">
+      {p.live && <a href={p.live}>Live site<span class="vh"> for {p.name}</span></a>}
+      <a href={p.source}>Code<span class="vh"> for {p.name}</span></a>
+    </p>
   </div>
 </article>
 
 <style>
-  .proj {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 12px 32px;
-    padding: 20px 0 20px 16px;
-    border-left: 4px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    transition: border-left-color 0.15s;
-  }
-
-  .proj:hover,
-  .proj:focus-within {
-    border-left-color: var(--accent);
-  }
-
-  .proj:first-child {
-    border-top: 1px solid var(--line);
-  }
-
-  .ttl {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 12px;
+  .row {
+    margin-bottom: 52px;
   }
 
   h3 {
-    font-size: 1.3rem;
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+    font-stretch: 75%;
+    line-height: 1;
   }
 
-  .yr {
-    font-size: 0.85rem;
+  h3 a {
+    text-decoration: none;
+  }
+
+  .when {
+    padding-top: 0.9rem;
+  }
+
+  .text {
+    margin-top: 12px;
+    max-width: 62ch;
+  }
+
+  .stack {
+    margin-top: 8px;
     color: var(--muted);
-    font-variant-numeric: tabular-nums;
+    max-width: 62ch;
   }
 
-  p {
-    color: var(--muted);
-    margin-top: 6px;
-    max-width: 58ch;
-  }
-
-  .btns {
+  .links {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-self: start;
-    min-width: 150px;
+    gap: 20px;
+    margin-top: 4px;
+  }
+
+  .links a {
+    padding: 8px 0;
+  }
+
+  .small {
+    margin-bottom: 32px;
+  }
+
+  .small h3 {
+    font-size: 1.4rem;
+    font-stretch: 100%;
+    line-height: 1.2;
+  }
+
+  .small .when {
+    padding-top: 0.1rem;
+  }
+
+  .small .text {
+    margin-top: 6px;
   }
 
   @media (max-width: 640px) {
-    .proj {
-      grid-template-columns: 1fr;
-    }
-
-    .btns {
-      flex-direction: row;
-      flex-wrap: wrap;
+    .when,
+    .small .when {
+      padding-top: 0;
     }
   }
 
   @media print {
-    .proj {
-      grid-template-columns: 1fr;
-      padding: 8px 0 8px 10px;
+    .row,
+    .small {
+      margin-bottom: 10px;
       break-inside: avoid;
+    }
+
+    h3,
+    .small h3 {
+      font-size: 13pt;
+      font-stretch: 100%;
+    }
+
+    .when {
+      padding-top: 0;
     }
   }
 </style>
