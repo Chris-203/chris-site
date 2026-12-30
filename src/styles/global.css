@@ -1,10 +1,12 @@
+@import '@fontsource-variable/bitter/wght.css';
 @import '@fontsource-variable/hanken-grotesk/wght.css';
 
 :root {
-  --bg: #191918;
-  --ink: #eceae5;
-  --muted: #a8a59e;
-  --line: #5c5a55;
+  --bg: #2a1d15;
+  --ink: #f1e7dc;
+  --muted: #c2ae9d;
+  --line: #8a7260;
+  --slab: 'Bitter Variable', Rockwell, Georgia, serif;
   color-scheme: dark;
 }
 
@@ -14,7 +16,6 @@
 
 html {
   background: var(--bg);
-  scroll-padding-top: 48px;
 }
 
 body {

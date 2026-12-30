@@ -8,13 +8,10 @@ interface Props {
 const { project: p } = Astro.props;
 ---
 
-<article class="entry">
-  <div class="head">
-    <h3>{p.name}</h3>
-    <p class="muted">{p.year}</p>
-  </div>
+<article class="project">
+  <h3>{p.name}</h3>
   <p>{p.text}</p>
-  <p class="muted stack">{p.stack.join(', ')}</p>
+  <p class="muted stack">{p.year}. {p.stack.join(', ')}</p>
   <p class="links no-print">
     {p.live && <a href={p.live}>Live site<span class="vh"> for {p.name}</span></a>}
     <a href={p.source}>Code<span class="vh"> for {p.name}</span></a>
