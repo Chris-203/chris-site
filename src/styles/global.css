@@ -2,10 +2,10 @@
 @import '@fontsource-variable/hanken-grotesk/wght.css';
 
 :root {
-  --bg: #2a1d15;
-  --ink: #f1e7dc;
-  --muted: #c2ae9d;
-  --line: #8a7260;
+  --bg: #1b1b1c;
+  --ink: #ededec;
+  --muted: #a9a9a8;
+  --line: #6b6b6b;
   --slab: 'Bitter Variable', Rockwell, Georgia, serif;
   color-scheme: dark;
 }
