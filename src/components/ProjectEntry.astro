@@ -1,0 +1,22 @@
+---
+import type { Project } from '../data/profile';
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+---
+
+<article class="entry">
+  <div class="head">
+    <h3>{p.name}</h3>
+    <p class="muted">{p.year}</p>
+  </div>
+  <p>{p.text}</p>
+  <p class="muted stack">{p.stack.join(', ')}</p>
+  <p class="links no-print">
+    {p.live && <a href={p.live}>Live site<span class="vh"> for {p.name}</span></a>}
+    <a href={p.source}>Code<span class="vh"> for {p.name}</span></a>
+  </p>
+</article>

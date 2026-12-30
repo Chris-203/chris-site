@@ -1,17 +1,13 @@
 # Design
 
-A one-page portfolio for people deciding whether to hire or work with Christopher. They should be able to scan all of it
-quickly. It should feel plain, exact, and local.
-
-**Direction:** a printed railway timetable. The Hudson Line runs from Yonkers to Poughkeepsie, home of Vassar. Borrow the
-timetable's structure, not train pictures, logos, or railway wording.
+A one-page portfolio for people deciding whether to hire or work with Christopher. It should feel calm, plain, and easy to
+scan. The writing is the design. https://edwincortazo.com is a reference for its restraint, not something to copy.
 
 ## Rules
 
-- **Layout:** every row on the page sits on the same columns, set once as `--cols`. Rows are striped. Section bands stick
-  to the top while their section scrolls, so the reader always knows where they are.
-- **Color:** dark green, with yellow only for the masthead, section bands, and focus rings. Tokens are in
-  `src/styles/global.css`. No gradients.
-- **Type:** Overpass, drawn from American highway signs. Extra bold for names and bands, regular for the rest. Figures line up.
+- **Layout:** name, title, and links stay in a left column while the work scrolls on the right. One column on phones.
+- **Order:** projects first, then experience, skills, and education. Older projects fold under "More projects".
+- **Color:** warm charcoal, off-white, and one gray. No accent color. Tokens are in `src/styles/global.css`.
+- **Type:** Hanken Grotesk. Only the name is large; everything else is close to body size and separated by weight and gray.
 - **Links:** underlined text, at least 40px tall to tap.
-- **Leave out:** images, light mode, theme toggle, contact section, cards, pills, icons, animation.
+- **Leave out:** images, light mode, theme toggle, contact section, gradients, cards, pills, buttons, icons, animation.

@@ -10,6 +10,8 @@ export interface Project {
   stack: string[];
   live?: string;
   source: string;
+  /** Folded under "More projects". */
+  more?: boolean;
 }
 
 export interface Role {
@@ -33,7 +35,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/christopher-cortazo',
 };
 
-/** Newest year first. InkNexus stays on top. */
+/** Newest year first, in both the main list and "More projects". InkNexus stays on top. */
 export const projects: Project[] = [
   {
     name: 'InkNexus',
@@ -81,6 +83,7 @@ export const projects: Project[] = [
     stack: ['Python', 'Next.js', 'Pinecone', 'OpenAI', 'Clerk'],
     live: 'https://rate-my-professor-nu.vercel.app',
     source: 'https://github.com/Chris-203/rate-my-professor',
+    more: true,
   },
   {
     name: 'ToxiGuide',
@@ -89,6 +92,7 @@ export const projects: Project[] = [
     stack: ['React', 'Next.js', 'Firebase', 'OpenAI'],
     live: 'https://chatbot-self-delta.vercel.app/',
     source: 'https://github.com/Chris-203/chatbot',
+    more: true,
   },
   {
     name: 'Carpool App',
@@ -96,6 +100,7 @@ export const projects: Project[] = [
     text: 'An Android app for Vassar students to post carpool listings and filter them by date, route, seats, or role, built with a partner over a year-long software design course.',
     stack: ['Android Studio', 'Java', 'XML', 'JUnit'],
     source: 'https://github.com/Chris-203/Carpool-VC',
+    more: true,
   },
   {
     name: 'Machine Translation Comparative Analysis',
@@ -103,6 +108,7 @@ export const projects: Project[] = [
     text: 'A study with two partners comparing direct Spanish-to-Chinese translation with going through English first. I cleaned multilingual datasets, fine-tuned transformer models, and scored them with BLEU and ROUGE.',
     stack: ['Python', 'HuggingFace', 'Pandas', 'BLEU', 'ROUGE'],
     source: 'https://github.com/Chris-203/Machine-Translation-Comparative-Analysis',
+    more: true,
   },
 ];
 

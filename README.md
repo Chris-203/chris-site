@@ -3,10 +3,11 @@
 My personal site: projects, experience, and skills on one page.
 
 - All content lives in `src/data/profile.ts`. Edit projects, roles, skills, and links there.
+  A project with `more: true` goes under "More projects".
 - **Resume:** `public/resume.pdf`. It's public, so leave your phone number off it.
 - **Link-preview card and icons:** edit `scripts/og-card.html` or `public/favicon.svg`, then run `npm run icons`.
 
-Built with Astro as static HTML and CSS, with no JavaScript. The font (Overpass) is bundled with the site.
+Built with Astro as static HTML and CSS, with no JavaScript. The font (Hanken Grotesk) is bundled with the site.
 
 ```sh
 npm install

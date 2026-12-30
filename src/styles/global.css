@@ -1,15 +1,10 @@
-@import '@fontsource-variable/overpass/wght.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
 
 :root {
-  --bg: #12301f;
-  --stripe: #193b28;
-  --ink: #e3ebe2;
-  --muted: #adc2b1;
-  --sign: #f0c23c;
-  --sign-ink: #12301f;
-  --edge: clamp(16px, 4vw, 56px);
-  /* When, what, details, links. */
-  --cols: 12.5rem 17rem minmax(0, 1fr) 6rem;
+  --bg: #191918;
+  --ink: #eceae5;
+  --muted: #a8a59e;
+  --line: #5c5a55;
   color-scheme: dark;
 }
 
@@ -19,30 +14,29 @@
 
 html {
   background: var(--bg);
-  /* Keeps a focused link clear of the sticky band. */
-  scroll-padding-top: 64px;
+  scroll-padding-top: 48px;
 }
 
 body {
   margin: 0;
   color: var(--ink);
-  font: 400 1.0625rem/1.55 'Overpass Variable', 'Trebuchet MS', sans-serif;
-  font-variant-numeric: tabular-nums;
+  font: 400 1.0625rem/1.6 'Hanken Grotesk Variable', 'Segoe UI', sans-serif;
 }
 
 a {
   color: inherit;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
   text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 a:hover {
-  text-decoration-thickness: 3px;
+  text-decoration-color: currentColor;
 }
 
 :focus-visible {
-  outline: 3px solid var(--sign);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 
 h1,
@@ -62,38 +56,27 @@ ul {
   white-space: nowrap;
 }
 
-@media (max-width: 1120px) {
-  :root {
-    --cols: 12.5rem minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 680px) {
-  :root {
-    --cols: minmax(0, 1fr);
-  }
-}
-
 @media print {
   :root {
     --bg: #fff;
-    --stripe: #fff;
     --ink: #000;
-    --muted: #333;
-    --sign: #fff;
-    --sign-ink: #000;
-    --edge: 0;
-    --cols: 7rem 11rem minmax(0, 1fr);
+    --muted: #444;
     color-scheme: light;
   }
 
   body {
     font-size: 9.5pt;
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   a {
     text-decoration: none;
+  }
+
+  /* Prints the folded projects too. */
+  ::details-content {
+    content-visibility: visible;
+    block-size: auto;
   }
 
   .no-print {
