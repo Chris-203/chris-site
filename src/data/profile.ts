@@ -116,7 +116,7 @@ export const roles: Role[] = [
   {
     title: 'CRM & Data Management Associate',
     org: 'Mid-Hudson Energy Transition',
-    location: 'Kingston, New York',
+    location: 'Kingston, NY',
     start: '2025-12',
     bullets: [
       'Built and configured HubSpot custom objects, workflows, and properties based on what teams needed.',
