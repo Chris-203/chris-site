@@ -4,7 +4,8 @@ import ProjectRow from '../components/ProjectRow.astro';
 import { profile, projects, roles, skills, education, dateRange } from '../data/profile';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const ordered = [...projects.filter((p) => !p.more), ...projects.filter((p) => p.more)];
+const shown = projects.filter((p) => p.shot);
+const rest = projects.filter((p) => !p.shot);
 ---
 
 <Base>
@@ -20,8 +21,9 @@ const ordered = [...projects.filter((p) => !p.more), ...projects.filter((p) => p
 
   <main>
     <section id="projects">
-      <h2>Projects</h2>
-      {ordered.map((p) => <ProjectRow project={p} />)}
+      <h2 class="vh">Projects</h2>
+      {shown.map((p, i) => <ProjectRow project={p} first={i === 0} />)}
+      {rest.map((p) => <ProjectRow project={p} />)}
     </section>
 
     <section id="experience">
@@ -46,36 +48,34 @@ const ordered = [...projects.filter((p) => !p.more), ...projects.filter((p) => p
       }
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <dl>
-        {
-          skills.map((s) => (
-            <div class="row skill">
-              <dt>{s.group}</dt>
-              <dd>{s.list}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
+    <div class="last">
+      <section id="skills">
+        <h2>Skills</h2>
+        <dl>
+          {
+            skills.map((s) => (
+              <div>
+                <dt>{s.group}</dt>
+                <dd>{s.list}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
 
-    <section id="education">
-      <h2>Education</h2>
-      <div class="row">
-        <p class="when">{education.year}</p>
-        <div>
-          <h3>{education.school}</h3>
-          <p class="org">{education.degree}, {education.location}</p>
-        </div>
-      </div>
-    </section>
+      <section id="education">
+        <h2>Education</h2>
+        <h3>{education.school}</h3>
+        <p class="org">{education.degree}, {education.year}</p>
+        <p class="org">{education.location}</p>
+      </section>
+    </div>
   </main>
 </Base>
 
 <style>
   header {
-    padding: 72px 0 88px;
+    padding: 72px 0 96px;
   }
 
   h1 {
@@ -104,7 +104,11 @@ const ordered = [...projects.filter((p) => !p.more), ...projects.filter((p) => p
   }
 
   section {
-    margin-bottom: 72px;
+    margin-bottom: 112px;
+  }
+
+  .last section {
+    margin-bottom: 48px;
   }
 
   .job {
@@ -136,16 +140,28 @@ const ordered = [...projects.filter((p) => !p.more), ...projects.filter((p) => p
   }
 
   dt {
-    color: var(--muted);
+    font-weight: 700;
   }
 
-  .skill {
+  dd {
     margin-bottom: 14px;
+    color: var(--muted);
+    max-width: 62ch;
   }
 
-  @media (max-width: 640px) {
+  .last {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 72px;
+  }
+
+  @media (max-width: 760px) {
     header {
       padding: 40px 0 64px;
+    }
+
+    .last {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

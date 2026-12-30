@@ -1,4 +1,10 @@
 /** Everything the site shows lives here. */
+import type { ImageMetadata } from 'astro';
+import inknexus from '../assets/projects/inknexus.webp';
+import screenshare from '../assets/projects/screenshare.webp';
+import gala from '../assets/projects/gala-auction.webp';
+import galaPhone from '../assets/projects/gala-auction-phone.webp';
+import toxiscan from '../assets/projects/toxiscan.webp';
 
 /** Year and month, e.g. "2025-12". */
 export type YM = `${number}-${string}`;
@@ -10,8 +16,8 @@ export interface Project {
   stack: string[];
   live?: string;
   source: string;
-  /** Shown smaller, after the main projects. */
-  more?: boolean;
+  /** A screenshot of the app in use. Projects without one go in the short list after the others. */
+  shot?: { src: ImageMetadata; /** A closer crop for small screens. */ small?: ImageMetadata; alt: string; note?: string; layout: 'phones' | 'side' | 'wide' };
 }
 
 export interface Role {
@@ -35,7 +41,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/christopher-cortazo',
 };
 
-/** Newest year first, in both the main and the smaller list. InkNexus stays on top. */
+/** Newest year first. InkNexus stays on top. */
 export const projects: Project[] = [
   {
     name: 'InkNexus',
@@ -44,6 +50,12 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'React', 'Vite', 'Vercel Functions', 'Vitest', 'REST and GraphQL APIs'],
     live: 'https://inknexus-psi.vercel.app',
     source: 'https://github.com/Chris-203/inknexus',
+    shot: {
+      src: inknexus,
+      alt: 'Two phone screens of the same six-series reading list: as rows with a Continue button, and as cards marked with the last-read chapter.',
+      note: 'Sample titles',
+      layout: 'phones',
+    },
   },
   {
     name: 'Screenshare',
@@ -52,6 +64,11 @@ export const projects: Project[] = [
     stack: ['JavaScript', 'WebRTC', 'PeerJS', 'Chrome extensions', 'GitHub Actions'],
     live: 'https://chris-203.github.io/screenshare/',
     source: 'https://github.com/Chris-203/screenshare',
+    shot: {
+      src: screenshare,
+      alt: 'The start panel, with buttons to share a screen, watch with a code, or start a watch party.',
+      layout: 'side',
+    },
   },
   {
     name: 'Gala Auction Clerk',
@@ -59,6 +76,13 @@ export const projects: Project[] = [
     text: 'A web app for the clerk at a live auction. It listens to the auctioneer, turns speech like “six hundred, paddle 42” into suggested bids for the clerk to confirm, and switches to a Whisper model running in the browser if the connection drops. After the event it totals what each bidder owes and exports results as CSV.',
     stack: ['JavaScript', 'Web Speech API', 'Whisper (Transformers.js)', 'whisper.cpp', 'Bash'],
     source: 'https://github.com/Chris-203/gala-auction',
+    shot: {
+      src: gala,
+      small: galaPhone,
+      alt: 'The clerk screen mid-auction. The transcript heard “six hundred, paddle 42” and suggests that bid, above a history of two earlier bids.',
+      note: 'Sample lot, guests, and bids',
+      layout: 'wide',
+    },
   },
   {
     name: 'Toxiscan',
@@ -67,6 +91,12 @@ export const projects: Project[] = [
     stack: ['React', 'Next.js', 'Material-UI', 'Clerk'],
     live: 'https://toxiscan-app.vercel.app/',
     source: 'https://github.com/Chris-203/toxiscan',
+    shot: {
+      src: toxiscan,
+      alt: 'Search results showing three food products, each with its Nutri-Score.',
+      note: 'Product data from Open Food Facts',
+      layout: 'side',
+    },
   },
   {
     name: 'StudifyAI',
@@ -83,7 +113,6 @@ export const projects: Project[] = [
     stack: ['Python', 'Next.js', 'Pinecone', 'OpenAI', 'Clerk'],
     live: 'https://rate-my-professor-nu.vercel.app',
     source: 'https://github.com/Chris-203/rate-my-professor',
-    more: true,
   },
   {
     name: 'ToxiGuide',
@@ -92,7 +121,6 @@ export const projects: Project[] = [
     stack: ['React', 'Next.js', 'Firebase', 'OpenAI'],
     live: 'https://chatbot-self-delta.vercel.app/',
     source: 'https://github.com/Chris-203/chatbot',
-    more: true,
   },
   {
     name: 'Carpool App',
@@ -100,7 +128,6 @@ export const projects: Project[] = [
     text: 'An Android app for Vassar students to post carpool listings and filter them by date, route, seats, or role, built with a partner over a year-long software design course.',
     stack: ['Android Studio', 'Java', 'XML', 'JUnit'],
     source: 'https://github.com/Chris-203/Carpool-VC',
-    more: true,
   },
   {
     name: 'Machine Translation Comparative Analysis',
@@ -108,7 +135,6 @@ export const projects: Project[] = [
     text: 'A study with two partners comparing direct Spanish-to-Chinese translation with going through English first. I cleaned multilingual datasets, fine-tuned transformer models, and scored them with BLEU and ROUGE.',
     stack: ['Python', 'HuggingFace', 'Pandas', 'BLEU', 'ROUGE'],
     source: 'https://github.com/Chris-203/Machine-Translation-Comparative-Analysis',
-    more: true,
   },
 ];
 
