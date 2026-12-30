@@ -10,8 +10,6 @@ export interface Project {
   stack: string[];
   live?: string;
   source: string;
-  /** Listed under "More projects" instead of on the main list. */
-  more?: boolean;
 }
 
 export interface Role {
@@ -28,20 +26,14 @@ export interface Role {
 
 export const profile = {
   name: 'Christopher Cortazo Rosas',
-  tagline: 'Computer Science, Vassar College 2024 · Yonkers, NY',
-  email: 'cortazo.christopher@gmail.com',
-  /** A PDF in public/. The Resume buttons only show once the file is there. */
+  intro: 'I manage CRM data at Mid-Hudson Energy Transition and build web apps. I studied computer science at Vassar and live in Yonkers, NY.',
+  /** A PDF in public/. */
   resume: 'resume.pdf',
   github: 'https://github.com/Chris-203',
   linkedin: 'https://www.linkedin.com/in/christopher-cortazo',
-  /**
-   * Where the contact form sends messages. FormSubmit needs no account: the first message
-   * sends a one-time confirmation email to this address. For Formspree, use 'https://formspree.io/f/<your id>'.
-   */
-  form: 'https://formsubmit.co/cortazo.christopher@gmail.com',
 };
 
-/** Newest year first, in both the main list and "More projects". InkNexus stays on top. */
+/** Newest year first. InkNexus stays on top. */
 export const projects: Project[] = [
   {
     name: 'InkNexus',
@@ -89,7 +81,6 @@ export const projects: Project[] = [
     stack: ['Python', 'Next.js', 'Pinecone', 'OpenAI', 'Clerk'],
     live: 'https://rate-my-professor-nu.vercel.app',
     source: 'https://github.com/Chris-203/rate-my-professor',
-    more: true,
   },
   {
     name: 'ToxiGuide',
@@ -98,7 +89,6 @@ export const projects: Project[] = [
     stack: ['React', 'Next.js', 'Firebase', 'OpenAI'],
     live: 'https://chatbot-self-delta.vercel.app/',
     source: 'https://github.com/Chris-203/chatbot',
-    more: true,
   },
   {
     name: 'Carpool App',
@@ -106,7 +96,6 @@ export const projects: Project[] = [
     text: 'An Android app for Vassar students to post carpool listings and filter them by date, route, seats, or role, built with a partner over a year-long software design course.',
     stack: ['Android Studio', 'Java', 'XML', 'JUnit'],
     source: 'https://github.com/Chris-203/Carpool-VC',
-    more: true,
   },
   {
     name: 'Machine Translation Comparative Analysis',
@@ -114,7 +103,6 @@ export const projects: Project[] = [
     text: 'A study with two partners comparing direct Spanish-to-Chinese translation with going through English first. I cleaned multilingual datasets, fine-tuned transformer models, and scored them with BLEU and ROUGE.',
     stack: ['Python', 'HuggingFace', 'Pandas', 'BLEU', 'ROUGE'],
     source: 'https://github.com/Chris-203/Machine-Translation-Comparative-Analysis',
-    more: true,
   },
 ];
 
